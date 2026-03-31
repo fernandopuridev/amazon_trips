@@ -1,0 +1,36 @@
+<%= tag.div id: "new_activity_form_day_#{day.id}" do %>
+  <details class="group" <%= "open" if activity.errors.any? %>>
+    <summary class="list-none cursor-pointer text-xs font-bold bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors shadow-sm">
+      Nova Atividade
+    </summary>
+
+    <div class="mt-4 rounded-xl border border-dashed border-gray-300 bg-white p-4">
+      <%= form_with model: [day, activity], class: "grid gap-3 sm:grid-cols-[1fr_140px_auto]" do |form| %>
+        <div>
+          <%= form.text_field :name,
+              placeholder: "Titulo da atividade",
+              class: "w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-700" %>
+          <% if activity.errors[:name].any? %>
+            <p class="mt-1 text-xs font-medium text-red-600"><%= activity.errors[:name].to_sentence %></p>
+          <% end %>
+        </div>
+
+        <div>
+          <%= form.number_field :price,
+              step: "0.01",
+              min: 0,
+              placeholder: "Valor",
+              class: "w-full rounded-lg border border-gray-300 px-3 py-2 font-mono text-gray-700" %>
+          <% if activity.errors[:price].any? %>
+            <p class="mt-1 text-xs font-medium text-red-600"><%= activity.errors[:price].to_sentence %></p>
+          <% end %>
+        </div>
+
+        <div>
+          <%= form.submit "Salvar atividade",
+              class: "w-full text-xs font-bold bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors shadow-sm" %>
+        </div>
+      <% end %>
+    </div>
+  </details>
+<% end %>

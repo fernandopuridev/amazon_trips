@@ -1,0 +1,20 @@
+<div class="flex h-screen">
+  <aside class="w-1/3 border-r">
+    <%= turbo_stream_from "itineraries" %>
+
+    <div id="itineraries">
+      <%= render @itineraries %>
+    </div>
+
+    <%= link_to "New",
+      new_itinerary_path,
+      data: { turbo_frame: "editor" },
+      class: "block p-4 bg-green-500 text-white" %>
+  </aside>
+
+  <main class="w-2/3 p-6">
+    <%= turbo_frame_tag "editor" do %>
+      <p>Select an itinerary</p>
+    <% end %>
+  </main>
+</div>

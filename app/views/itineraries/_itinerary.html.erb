@@ -1,0 +1,7 @@
+<%= link_to itinerary_path(itinerary),
+    data: { turbo_frame: "editor" },
+    class: "block p-4 border-b hover:bg-gray-50 transition" do %>
+  <div id="<%= dom_id itinerary %>">
+    <h3 class="font-bold text-gray-800"><%= itinerary.title %></h3>
+  </div>
+<% end %>

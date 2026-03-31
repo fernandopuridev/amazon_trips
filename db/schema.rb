@@ -10,9 +10,34 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_31_010606) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_31_041000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "activities", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "day_id", null: false
+    t.text "description"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+    t.index ["day_id"], name: "index_activities_on_day_id"
+  end
+
+  create_table "days", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "itinerary_id", null: false
+    t.integer "position", null: false
+    t.datetime "updated_at", null: false
+    t.index ["itinerary_id", "position"], name: "index_days_on_itinerary_id_and_position", unique: true
+    t.index ["itinerary_id"], name: "index_days_on_itinerary_id"
+  end
+
+  create_table "itineraries", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "title"
+    t.datetime "updated_at", null: false
+  end
 
   create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
@@ -25,4 +50,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_31_010606) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "activities", "days"
+  add_foreign_key "days", "itineraries"
 end

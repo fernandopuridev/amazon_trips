@@ -1,0 +1,25 @@
+<%= tag.div id: dom_id(day), class: "p-6 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" do %>
+  <%= turbo_stream_from [day, :activities] %>
+
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-xl font-bold text-gray-800 italic">Dia <%= day.position %></h2>
+    <div class="flex items-center gap-2">
+      <%= render "activities/new_form", day: day, activity: Activity.new(day: day) %>
+      <%= button_to "Subir", move_up_itinerary_day_path(day.itinerary, day),
+          method: :patch,
+          disabled: day.position == 1,
+          class: "text-xs font-bold bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition-colors shadow-sm disabled:opacity-40 disabled:cursor-not-allowed" %>
+      <%= button_to "Descer", move_down_itinerary_day_path(day.itinerary, day),
+          method: :patch,
+          disabled: day.position == day.itinerary.days.count,
+          class: "text-xs font-bold bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition-colors shadow-sm disabled:opacity-40 disabled:cursor-not-allowed" %>
+    </div>
+  </div>
+
+  <div id="activities_day_<%= day.id %>" class="space-y-3 min-h-[20px]">
+    <%= render day.activities %>
+    <% if day.activities.empty? %>
+      <%= render "activities/empty_state", day: day %>
+    <% end %>
+  </div>
+<% end %>

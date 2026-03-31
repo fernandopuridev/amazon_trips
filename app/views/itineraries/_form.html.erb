@@ -1,0 +1,14 @@
+<%= form_with model: itinerary, class: "space-y-4" do |form| %>
+  <div>
+    <%= form.label :title, "Titulo", class: "mb-2 block text-sm font-medium text-gray-700" %>
+    <%= form.text_field :title,
+        class: "w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-green-500 focus:outline-none" %>
+    <% if itinerary.errors[:title].any? %>
+      <p class="mt-2 text-sm text-red-600"><%= itinerary.errors.full_messages_for(:title).to_sentence %></p>
+    <% end %>
+  </div>
+
+  <%= form.submit "Criar roteiro",
+      data: { turbo_submits_with: "Salvando..." },
+      class: "rounded-lg bg-green-600 px-5 py-3 font-medium text-white hover:bg-green-700" %>
+<% end %>

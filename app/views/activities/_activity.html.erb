@@ -1,0 +1,22 @@
+<%= turbo_frame_tag dom_id(activity) do %>
+  <%= tag.div class: "flex items-center justify-between gap-3 rounded border-l-4 border-green-500 bg-gray-50 p-3" do %>
+    <div>
+      <p class="text-gray-700"><%= activity.name %></p>
+      <p class="font-mono font-bold text-green-600" data-price-target="price" data-value="<%= activity.price %>">
+        <%= number_to_currency(activity.price) %>
+      </p>
+    </div>
+
+    <div class="flex items-center gap-6 whitespace-nowrap">
+      <span> <%= link_to "Editar", edit_day_activity_path(activity.day, activity),
+            data: { turbo_frame: dom_id(activity) },
+            class: "text-xs font-bold text-gray-700 hover:underline" %>
+      </span>
+      
+      <span> <%= link_to "Excluir", day_activity_path(activity.day, activity),
+            data: { turbo_method: :delete, turbo_confirm: "Excluir esta atividade?" },
+            class: "text-xs font-bold text-red-700 hover:underline" %>
+      </span>
+    </div>
+  <% end %>
+<% end %>
