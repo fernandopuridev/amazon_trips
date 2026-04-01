@@ -4,7 +4,6 @@
   <div class="flex justify-between items-center mb-6">
     <h2 class="text-xl font-bold text-gray-800 italic">Dia <%= day.position %></h2>
     <div class="flex items-center gap-2">
-      <%= render "activities/new_form", day: day, activity: Activity.new(day: day) %>
       <%= button_to "Subir", move_up_itinerary_day_path(day.itinerary, day),
           method: :patch,
           disabled: day.position == 1,
@@ -14,6 +13,10 @@
           disabled: day.position == day.itinerary.days.count,
           class: "text-xs font-bold bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition-colors shadow-sm disabled:opacity-40 disabled:cursor-not-allowed" %>
     </div>
+  </div>
+
+  <div class="mb-6">
+    <%= render "activities/new_form", day: day, activity: Activity.new(day: day) %>
   </div>
 
   <div id="activities_day_<%= day.id %>" class="space-y-3 min-h-[20px]">

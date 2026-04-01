@@ -12,8 +12,8 @@ class ItinerariesController < ApplicationController
 
     if @itinerary.save
       respond_to do |format|
-        format.html { redirect_to itinerary_path(@itinerary) }
-        format.turbo_stream { redirect_to itinerary_path(@itinerary) }
+        format.html { redirect_to itinerary_path(@itinerary), status: :see_other }
+        format.turbo_stream { redirect_to itinerary_path(@itinerary), status: :see_other }
       end
     else
       render :new, status: :unprocessable_entity

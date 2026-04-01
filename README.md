@@ -1,24 +1,43 @@
-# README
+# Amazon Trips
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Amazon Trips é uma aplicação Rails para planejar roteiros de viagem, organizando itinerários, dias e atividades com atualização em tempo real usando Hotwire.
 
-Things you may want to cover:
+## Stack
 
-* Ruby version
+- Ruby on Rails
+- Hotwire: Turbo Drive, Turbo Frames, Turbo Streams e Stimulus
+- PostgreSQL
+- Devise
+- Docker Compose
 
-* System dependencies
+## Funcionalidades
 
-* Configuration
+- Criação de itinerários
+- Adição de dias ao roteiro
+- Adição, edição e exclusão de atividades com custo
+- Reordenação de dias
+- Atualização em tempo real entre usuários logados
+- Cálculo automático do valor total do roteiro
 
-* Database creation
+## Rodando com Docker
 
-* Database initialization
+Suba a aplicacao e o banco:
 
-* How to run the test suite
+```bash
+docker compose up --build
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+A aplicacao ficara disponivel em:
 
-* Deployment instructions
+```text
+http://localhost:3000
+```
 
-* ...
+## Hotwire no projeto
+
+Neste projeto, o Hotwire é usado para:
+
+- deixar a navegação mais fluida com Turbo Drive
+- atualizar partes específicas da interface com Turbo Frames
+- refletir criação e alterações em tempo real com Turbo Streams
+- complementar o front-end com comportamento leve via Stimulus
